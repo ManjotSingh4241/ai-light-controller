@@ -1,0 +1,18 @@
+# Secrets / API keys
+claude_api_key.txt
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Model caches & OS files
+.cache/
+.DS_Store
+Thumbs.db

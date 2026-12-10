@@ -1,0 +1,73 @@
+MOVIE LIGHT SYNC 4.0 - AI DIRECTOR
+==================================
+
+FIRST TIME
+  1. Double-click "Install AI.bat". It installs the AI and downloads the models
+     (about 3 GB, only once).
+  2. Double-click "Start Movie Lights.bat".
+  3. Play anything. For the first 10-30 seconds the AI is loading; after that it
+     reads every scene.
+
+WHAT YOU SEE IN THE WINDOW
+  AUTO Horror    34% | saw: a creepy ghost or m~ | heard: scary horror movie~ | breathe ...
+  - Horror = the scene type the AI decided on. 34% = how strongly it leans that way.
+    There are 9 scene types, so anything above about 25% is a clear lead.
+  - saw / heard = what the picture AI and the sound AI recognised.
+  - When the scene type changes, a "Director:" line explains why and which lighting it chose.
+
+SCENE TYPES AND THEIR LIGHTING
+  Horror    cold, dim blue/green, slow breathing, red flash + blackout on jump scares
+  Suspense  dim teal with a heartbeat that speeds up as tension rises
+  Action    fast screen colours, bass punches, explosion bursts
+  Comedy    bright and cheerful, colour sparkles when people laugh
+  Romance   soft rose and amber with a gentle candle flicker
+  Sad       soft, dim blue with slow breathing
+  Drama     steady warm light that doesn't distract (serious scenes)
+  Calm      gentle screen colours with a slow shimmer
+  Party     vivid colours that jump and pulse on the beat (songs, music videos, dhol)
+  Idle      calm warm light while you're browsing instead of watching
+
+KEYS (click the black window first)
+  0     AUTO - the AI decides (default)
+  1-9   lock one style: 1 Cinema  2 Party  3 Gaming  4 Horror  5 Comedy
+                        6 Romance  7 Sad  8 Suspense  9 Calm
+  I     show exactly what the AI sees and hears right now
+  C     Claude director on/off        F   flashes on/off
+  E     edge focus on/off             S   subtitle filter on/off
+  P     pause                         Q   quit
+
+NETFLIX / PRIME
+  These block screen capture, so the picture looks black. The sound AI still
+  recognises the mood from the music and sounds, so you still get horror / romance /
+  action lighting.
+  Tip: in Chrome, turning off Settings > System > "Use graphics acceleration" usually
+  lets the picture AI see Netflix too.
+
+OPTIONAL: CLAUDE AS CREATIVE DIRECTOR (the smartest mode)
+  Every 12 seconds Claude looks at a small screenshot plus the AI readings, works out
+  what is happening (for example "two friends joking at dinner") and designs the
+  lighting for that moment.
+  1. Go to platform.claude.com, sign in, and add some credit (Billing).
+  2. Create an API key (API Keys > Create Key). It starts with sk-ant-
+  3. In this folder, make a file called claude_api_key.txt and paste the key into it.
+  4. Start the lights. You'll see "[Claude] Creative director ON".
+  Cost with the default model (claude-haiku-5-5): roughly $0.10 for a 2-hour movie.
+  The window shows the running cost when you quit.
+  Privacy: a small screenshot of what's playing is sent to Anthropic every 12 seconds.
+  Press C at any time to turn it off.
+
+SETTINGS (top of movie_lights.py - open it with Notepad)
+  AI_QUALITY = "best"            "fast" = lighter, if the laptop gets hot or slow
+  AI_CPU_THREADS = 4             how many CPU cores the AI may use
+  FLASHES = True                 False = no sudden flashes
+  IDLE_WHEN_NOT_VIDEO = True     calm light while browsing
+  START_MODE = "auto"            or lock a style at start, e.g. "horror"
+  CLAUDE_MODEL, CLAUDE_EVERY_SECONDS   Claude settings
+
+TROUBLESHOOTING
+  - "Couldn't find the bulb": is it switched on at the wall? Same Wi-Fi?
+    WiZ app > Settings > Security > Allow local + "Allow all controls".
+  - "[AI] Not installed": run "Install AI.bat" again. If it fails, send Claude a
+    screenshot of the window.
+  - Laptop busy or hot: set AI_QUALITY = "fast" or AI_CPU_THREADS = 2.
+  - Check the AI speed: python movie_lights.py --benchmark
